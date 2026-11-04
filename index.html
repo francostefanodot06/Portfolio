@@ -78,7 +78,7 @@
 <li><b data-count="14">14</b><span data-i18n="k11">servicios self-hosted</span></li>
 <li><b data-count="3">3</b><span data-i18n="k12">proyectos principales</span></li>
 <li><b data-count="280" data-suffix="+">280+</b><span data-i18n="k13">commits entre repos</span></li>
-<li><b data-count="2.8" data-decimals="1" data-suffix="M">2.8M</b><span data-i18n="k14">tokens de IA local usados</span></li>
+<li><b data-count="5.2" data-decimals="1" data-suffix="M">5.2M</b><span data-i18n="k14">tokens de IA local usados</span></li>
 </ul>
 </div>
 <div aria-label="Terminal interactiva" class="terminal reveal" id="terminal">
@@ -126,22 +126,22 @@
 <article class="project reveal" id="puck">
 <div class="p-head">
 <div>
-<p class="tag">Python · FastAPI · Ollama · Open WebUI · Loki</p>
+<p class="tag">Python · FastAPI · Ollama · Open WebUI · Loki · SQLite</p>
 <h3 data-i18n="k41">Puck — AI SysAdmin &amp; Infrastructure Middleware</h3>
 </div>
 <a class="repo" data-repo="Puck_Assistant" href="https://github.com/francostefanodot06/Puck_Assistant" rel="noopener" target="_blank">
 <span data-i18n="k42">Repositorio ↗</span><small class="repo-meta"></small>
 </a>
 </div>
-<p class="p-desc" data-i18n="k43">Un middleware escrito en Python que funciona como un SRE virtual para mi homelab. Unifica telemetría, gestión de incidentes y ejecución de tareas en una interfaz conversacional, usando modelos de lenguaje que corren 100% en local (por ejemplo <code>qwen3:14b</code>) para que la topología de la red nunca salga a servicios de terceros.</p>
+<p class="p-desc" data-i18n="k43">Un middleware escrito en Python que funciona como un SRE virtual para mi homelab. Unifica la telemetría de Proxmox, Docker, Prometheus, Grafana y Loki, y el estado del stack multimedia, en una sola API que un modelo de lenguaje usa como herramientas. Los modelos corren 100% en local (por ejemplo <code>qwen3:14b</code>) para que la topología de la red nunca salga a servicios de terceros.</p>
 <div class="cols reveal stg">
 <div class="col">
 <h4 data-i18n="k44">🚨 Alertas proactivas</h4>
-<p data-i18n="k45">Un endpoint en <b>FastAPI</b> recibe los webhooks del Alertmanager de Grafana, le pasa los datos técnicos a Ollama y publica en Discord un reporte en lenguaje natural, con personalidad de mayordomo.</p>
+<p data-i18n="k45">Un endpoint en <b>FastAPI</b> recibe los webhooks del Alertmanager de Grafana, trae los logs de error del servicio afectado desde <b>Loki</b>, se los pasa a Ollama y publica en Discord un resumen en lenguaje natural de hasta 4 líneas.</p>
 </div>
 <div class="col">
 <h4 data-i18n="k46">🧠 Function Calling</h4>
-<p data-i18n="k47">Tools de Open WebUI que le dan al modelo la capacidad de consultar la <b>API de Proxmox</b> y Grafana en vivo: "¿cómo va el servidor?" devuelve CPU, RAM y estado de cada almacenamiento.</p>
+<p data-i18n="k47">Más de 10 tools de Open WebUI le dan al modelo acceso en vivo a la <b>API de Proxmox</b>, Docker, Prometheus, Grafana, Loki y Jellyfin: "¿cómo va el servidor?" devuelve CPU, RAM y cada storage, ya etiquetado como <code>[a vigilar]</code> o <code>[CRÍTICO]</code>.</p>
 </div>
 <div class="col">
 <h4 data-i18n="k48">🔧 Troubleshooting</h4>
@@ -156,8 +156,24 @@
 <p data-i18n="k153">Consulta de logs en solo lectura con LogQL: primero descubre qué servicios tienen logs y después trae los más recientes. Con un solo "revisame todos" lanzó 12 consultas y devolvió un diagnóstico por servicio.</p>
 </div>
 <div class="col">
+<h4 data-i18n="k162">📰 Reporte diario</h4>
+<p data-i18n="k163">Un endpoint arma un informe consolidado con Proxmox, la salud SMART de cada disco, el stack de descargas, Watchtower y los backups, y lo publica solo en Discord. Cada sección falla por separado: si una fuente no responde, el resto del reporte sale igual.</p>
+</div>
+<div class="col">
+<h4 data-i18n="k164">🗂️ Memoria de incidencias</h4>
+<p data-i18n="k165">Un proceso en segundo plano revisa el homelab cada 5 minutos y guarda en <b>SQLite</b> cada incidencia (alerta, contenedor caído, temperatura alta) una sola vez, con su severidad y fecha, hasta que se resuelve. También conserva 90 días de métricas.</p>
+</div>
+<div class="col">
+<h4 data-i18n="k166">🐳 Docker, hardware y UPS</h4>
+<p data-i18n="k167">Detecta contenedores caídos, <code>unhealthy</code> o en bucle de reinicio (en una prueba encontró Watchtower detenido hace 5 días) y lee de Prometheus las temperaturas por chip y el estado del UPS.</p>
+</div>
+<div class="col">
+<h4 data-i18n="k168">🎬 Descargas y multimedia</h4>
+<p data-i18n="k169">Chequea la salud de Radarr, Sonarr, Prowlarr, Bazarr y qBittorrent, con detección de indexers caídos, y cuenta qué se agregó últimamente a Jellyfin.</p>
+</div>
+<div class="col">
 <h4 data-i18n="k154">🔒 Seguridad por diseño</h4>
-<p data-i18n="k155">Lista blanca de aplicaciones, consultas a Loki validadas y de solo lectura, logs tratados como datos no confiables (defensa contra <em>prompt injection</em>) y token de Proxmox de solo lectura. Puck mira y avisa: no modifica nada por su cuenta.</p>
+<p data-i18n="k155">Todas las rutas exigen API key, lista blanca de aplicaciones, consultas a Loki validadas, secretos enmascarados en los logs, logs tratados como datos no confiables (defensa contra <em>prompt injection</em>) y token de Proxmox de solo lectura. Puck mira y avisa: no modifica nada por su cuenta.</p>
 </div>
 </div>
 <div aria-label="Flujo de alertas" class="flow">
@@ -165,12 +181,18 @@
 </div>
 <div class="gallery reveal stg" data-gallery="">
 <figure class="g12"><button class="shot" data-full="assets/puck-arquitectura.webp"><img alt="Diagrama de arquitectura de Puck: alertas de Grafana, tools de Open WebUI, Ollama, Loki, Proxmox y control de escritorio" data-i18n-alt="k156" decoding="async" height="722" loading="lazy" src="assets/puck-arquitectura.webp" width="1257"/></button><figcaption data-i18n="k157">Arquitectura de Puck: alertas, consultas de solo lectura, control de escritorio y voz local</figcaption></figure>
-<figure class="g7"><button class="shot" data-full="assets/puck-consulta-1.webp"><img alt="Puck respondiendo sobre el estado del servidor Proxmox en Open WebUI" data-i18n-alt="k52" decoding="async" height="499" loading="lazy" src="assets/puck-consulta-1.webp" width="1350"/></button><figcaption data-i18n="k53">Consulta del estado del servidor vía Open WebUI</figcaption></figure>
-<figure class="g5"><button class="shot" data-full="assets/puck-consulta-2.webp"><img alt="Puck proponiendo comandos LVM para un disco casi lleno" data-i18n-alt="k54" decoding="async" height="759" loading="lazy" src="assets/puck-consulta-2.webp" width="1350"/></button><figcaption data-i18n="k55">Resolución de incidentes: disco casi lleno</figcaption></figure>
+<figure class="g6"><button class="shot" data-full="assets/puck-consulta-1.webp"><img alt="Puck respondiendo sobre el estado del servidor Proxmox en Open WebUI" data-i18n-alt="k52" decoding="async" height="643" loading="lazy" src="assets/puck-consulta-1.webp" width="1012"/></button><figcaption data-i18n="k53">Consulta del estado del servidor vía Open WebUI</figcaption></figure>
+<figure class="g6"><button class="shot" data-full="assets/puck-consulta-2.webp"><img alt="Puck proponiendo comandos LVM para un disco casi lleno" data-i18n-alt="k54" decoding="async" height="759" loading="lazy" src="assets/puck-consulta-2.webp" width="1350"/></button><figcaption data-i18n="k55">Resolución de incidentes: disco casi lleno</figcaption></figure>
+<figure class="g6"><button class="shot" data-full="assets/puck-hardware.webp"><img alt="Puck reporting SMART health, temperatures and UPS status" data-i18n-alt="k170" decoding="async" height="681" loading="lazy" src="assets/puck-hardware.webp" width="1043"/></button><figcaption data-i18n="k171">Salud SMART, temperaturas y UPS en una sola respuesta</figcaption></figure>
+<figure class="g6"><button class="shot" data-full="assets/puck-docker.webp"><img alt="Puck detecting a stopped Watchtower container among 14 Docker containers" data-i18n-alt="k172" decoding="async" height="681" loading="lazy" src="assets/puck-docker.webp" width="1043"/></button><figcaption data-i18n="k173">Docker: detecta un contenedor detenido hace 5 días</figcaption></figure>
+<figure class="g7"><button class="shot" data-full="assets/puck-reporte-diario.webp"><img alt="Consolidated daily infrastructure report published by Puck in Discord" data-i18n-alt="k174" decoding="async" height="856" loading="lazy" src="assets/puck-reporte-diario.webp" width="1307"/></button><figcaption data-i18n="k175">Reporte diario de infraestructura en Discord</figcaption></figure>
+<figure class="g5"><button class="shot" data-full="assets/puck-incidencias.webp"><img alt="Puck querying its persistent incident memory in Open WebUI" data-i18n-alt="k176" decoding="async" height="557" loading="lazy" src="assets/puck-incidencias.webp" width="1010"/></button><figcaption data-i18n="k177">Memoria de incidencias: log formal y puntos a vigilar</figcaption></figure>
+<figure class="g6"><button class="shot" data-full="assets/puck-descargas.webp"><img alt="Puck auditing the download stack in Open WebUI" data-i18n-alt="k178" decoding="async" height="681" loading="lazy" src="assets/puck-descargas.webp" width="1043"/></button><figcaption data-i18n="k179">Auditoría del stack de descargas</figcaption></figure>
+<figure class="g6"><button class="shot" data-full="assets/puck-jellyfin.webp"><img alt="Puck listing what was recently added to Jellyfin" data-i18n-alt="k180" decoding="async" height="793" loading="lazy" src="assets/puck-jellyfin.webp" width="1515"/></button><figcaption data-i18n="k181">Novedades de Jellyfin</figcaption></figure>
 <figure class="g12"><button class="shot" data-full="assets/puck-loki-diagnostico.webp"><img alt="Puck diagnosticando logs de varios servicios en Open WebUI" data-i18n-alt="k158" decoding="async" height="610" loading="lazy" src="assets/puck-loki-diagnostico.webp" width="1403"/></button><figcaption data-i18n="k159">Diagnóstico de logs: 12 consultas a Loki con un solo pedido</figcaption></figure>
 <figure class="g12"><button class="shot" data-full="assets/puck-discord.webp"><img alt="Alertas de Grafana redactadas por Puck en Discord" data-i18n-alt="k56" decoding="async" height="153" loading="lazy" src="assets/puck-discord.webp" width="1390"/></button><figcaption data-i18n="k57">Alertas de Grafana notificadas en Discord</figcaption></figure>
 <figure class="g6"><button class="shot" data-full="assets/grafana-alertas.webp"><img alt="Reglas de alerta en Grafana: CPU, RAM, discos, GPU y M.2" data-i18n-alt="k58" decoding="async" height="594" loading="lazy" src="assets/grafana-alertas.webp" width="1599"/></button><figcaption data-i18n="k59">Reglas de alerta en Grafana</figcaption></figure>
-<figure class="g6"><button class="shot" data-full="assets/puck-uso.webp"><img alt="Métricas de uso de modelos en Open WebUI" data-i18n-alt="k62" decoding="async" height="293" loading="lazy" src="assets/puck-uso.webp" width="1596"/></button><figcaption data-i18n="k63">Uso de modelos locales (2.8M de tokens)</figcaption></figure>
+<figure class="g6"><button class="shot" data-full="assets/puck-uso.webp"><img alt="Métricas de uso de modelos en Open WebUI" data-i18n-alt="k62" decoding="async" height="293" loading="lazy" src="assets/puck-uso.webp" width="1596"/></button><figcaption data-i18n="k63">Uso de modelos locales (5.2M de tokens)</figcaption></figure>
 <figure class="g12"><button class="shot" data-full="assets/puck-inicio.webp"><img alt="Mensaje de inicio de Puck en Discord" data-i18n-alt="k60" decoding="async" height="101" loading="lazy" src="assets/puck-inicio.webp" width="1350"/></button><figcaption data-i18n="k61">Arranque de Puck: protocolos de monitoreo</figcaption></figure>
 </div>
 </article>
