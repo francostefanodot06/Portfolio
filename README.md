@@ -18,7 +18,7 @@ Hosting / CI/CD: Desplegado automáticamente usando GitHub Pages.
 
 💻 Proyectos Destacados en el Sitio
 
-Puck (AI SysAdmin): Un middleware construido con Python y FastAPI que actúa como un SRE virtual usando LLMs locales (Ollama). Unifica Proxmox, Docker, Prometheus, Grafana y Loki: correlaciona alertas con logs, publica un reporte diario en Discord, guarda una memoria de incidencias en SQLite y propone comandos de bash para resolver problemas.
+Puck (AI SysAdmin): Un middleware construido con Python y FastAPI que actúa como un SRE virtual usando LLMs locales (Ollama). Unifica Proxmox, Docker, Prometheus, Grafana y Loki: correlaciona alertas con logs, publica un reporte diario en Discord, guarda una memoria de incidencias en SQLite y propone comandos de bash para resolver problemas. Desde diciembre de 2026 suma avisos push con ntfy, routers opcionales para Memos, Vikunja y Planka, y un servidor MCP de solo lectura (15 tools) para Hermes Agent.
 
 Homelab: Mi infraestructura auto-alojada corriendo sobre Proxmox VE, demostrando conocimientos en IaC, virtualización y gestión de servicios (Docker, LXC).
 
