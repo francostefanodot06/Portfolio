@@ -95,7 +95,7 @@
     k18: "I run my own homelab where I practice Infrastructure as Code, virtualization and automation of self-hosted services. I document every technical decision, break things on purpose and fix them: it's the fastest way I've found to understand how real systems work.",
     k19: "Before tech I worked in a production plant and in administration (bank transfers, invoicing and cash reconciliation), which gave me discipline, people skills and a lot of care with numbers.",
     k20: "Location", k21: "Buenos Aires, Argentina", k22: "Studies", k23: "TUP · UTN (ongoing, 2nd year)",
-    k24: "Looking for", k25: "DevOps · SRE · Backend Trainee/Jr.", k26: "English", k27: "B2: fluent technical reading",
+    k24: "Looking for", k25: "DevOps · SRE · Backend", k26: "English", k27: "B2: fluent technical reading",
     k28: "Approach", k29: "Self-taught, analytical, proactive",
     k32: "All", k33: "Languages", k34: "Backend & data", k35: "Infrastructure", k36: "Observability", k37: "Local AI", k38: "Learning",
     k40: "Projects", k42: "Repository ↗", k65: "Repository ↗", k85: "Repository ↗",
@@ -204,7 +204,7 @@
 
   const UI = {
     es: {
-      title: "Franco Ghiossi · DevOps / SRE / Backend Jr.",
+      title: "Franco Ghiossi · DevOps / SRE / Backend",
       desc: "Portfolio de Franco Stefano Ghiossi Hrebin: infraestructura Linux, homelab con Proxmox y Docker, observabilidad y backend. Estudiante de la Tecnicatura en Programación (UTN).",
       roles: ["DevOps Engineer", "Site Reliability Engineer", "Backend Developer", "SysAdmin Linux"],
       aria: { burger: "Abrir menú", theme: "Cambiar tema", lang: "Cambiar idioma a inglés", close: "Cerrar", prev: "Anterior", next: "Siguiente", viewer: "Visor de imágenes", term: "Terminal interactiva" },
@@ -213,13 +213,13 @@
       notFound: "comando no encontrado:", try: "probá", sudo: "Buen intento 😄 Este usuario no tiene permisos de sudo.", dl: "Descargando CV…", theme: "Tema:", langSet: "Idioma: español",
       help: [["whoami", "quién soy"], ["stack", "tecnologías que uso"], ["homelab", "resumen de mi infraestructura"], ["puck", "mi asistente de IA local"], ["uptime", "estado de mis servicios"], ["fetch", "info del sistema"], ["contact", "cómo contactarme"], ["cv", "descargar mi CV"], ["theme", "cambiar tema claro/oscuro"], ["lang", "cambiar idioma (es/en)"], ["clear", "limpiar la terminal"]],
       helpTitle: "Comandos disponibles",
-      whoami: ["Estudiante de la TUP (UTN) · Buenos Aires, AR", "Busco: DevOps / SRE / Backend Trainee-Jr."],
+      whoami: ["Estudiante de la TUP (UTN) · Buenos Aires, AR", "Busco: DevOps / SRE / Backend"],
       stackL: ["lenguajes", "infra", "observab.", "IA local"], seeProject: "ver el proyecto",
       hl: ["Hipervisor", "Servicios", "Respaldo"], ups: "UPS monitoreada con NUT", uptimeNote: "(valores de la captura de Uptime Kuma)",
       ls: "about/  stack/  proyectos/  trayectoria/  contacto/  CV.pdf"
     },
     en: {
-      title: "Franco Ghiossi · DevOps / SRE / Backend Jr.",
+      title: "Franco Ghiossi · DevOps / SRE / Backend",
       desc: "Portfolio of Franco Stefano Ghiossi Hrebin: Linux infrastructure, Proxmox & Docker homelab, observability and backend. Student of the Programming Technical Degree (UTN).",
       roles: ["DevOps Engineer", "Site Reliability Engineer", "Backend Developer", "Linux SysAdmin"],
       aria: { burger: "Open menu", theme: "Toggle theme", lang: "Switch language to Spanish", close: "Close", prev: "Previous", next: "Next", viewer: "Image viewer", term: "Interactive terminal" },
@@ -228,7 +228,7 @@
       notFound: "command not found:", try: "try", sudo: "Nice try 😄 This user has no sudo privileges.", dl: "Downloading CV…", theme: "Theme:", langSet: "Language: English",
       help: [["whoami", "who I am"], ["stack", "technologies I use"], ["homelab", "my infrastructure at a glance"], ["puck", "my local AI assistant"], ["uptime", "status of my services"], ["fetch", "system info"], ["contact", "how to reach me"], ["cv", "download my CV"], ["theme", "toggle light/dark theme"], ["lang", "switch language (es/en)"], ["clear", "clear the terminal"]],
       helpTitle: "Available commands",
-      whoami: ["TUP (UTN) student · Buenos Aires, AR", "Looking for: DevOps / SRE / Backend Trainee-Jr."],
+      whoami: ["TUP (UTN) student · Buenos Aires, AR", "Looking for: DevOps / SRE / Backend"],
       stackL: ["languages", "infra", "observ.", "local AI"], seeProject: "see the project",
       hl: ["Hypervisor", "Services", "Backup"], ups: "UPS monitored with NUT", uptimeNote: "(values from the Uptime Kuma screenshot)",
       ls: "about/  stack/  projects/  journey/  contact/  CV.pdf"

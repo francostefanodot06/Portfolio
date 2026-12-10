@@ -1,6 +1,6 @@
 Franco Stefano Ghiossi - Portafolio Personal 🚀
 
-¡Bienvenido al repositorio de mi portafolio personal! Soy un estudiante de IT y aspirante a Trainee/Jr. en DevOps, SRE o Backend radicado en Buenos Aires, Argentina. Este sitio web muestra mis proyectos, la infraestructura de mi homelab y mis habilidades técnicas.
+¡Bienvenido al repositorio de mi portafolio personal! Soy un estudiante de IT y aspirante a DevOps, SRE o Backend radicado en Buenos Aires, Argentina. Este sitio web muestra mis proyectos, la infraestructura de mi homelab y mis habilidades técnicas.
 
 🔗 Sitio en vivo: francostefanodot06.github.io/Portfolio
 
