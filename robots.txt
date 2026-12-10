@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://francostefanodot06.github.io/Portfolio/sitemap.xml
